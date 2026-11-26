@@ -460,7 +460,7 @@ export default function WeddingInvitation() {
                     animate={{ rotate: 360 }}
                     transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
                   >
-                    <div style={{ width: "100%", height: "100%", opacity: 0.75, background: "linear-gradient(180deg, #CDB68A 0%, #B89C66 100%)", WebkitMaskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", maskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                    <div style={{ width: "100%", height: "100%", opacity: 0.75, background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/download__18_-removebg-preview.png)", maskImage: "url(/download__18_-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
                   </motion.div>
                       </div>
                     </div>
@@ -583,7 +583,7 @@ export default function WeddingInvitation() {
             <section id="hero" className="relative overflow-hidden pb-0 bg-[#F5EDDC]">
               <div className="pointer-events-none relative mx-auto flex justify-center" aria-hidden="true">
                 <div style={{ width: "min(72vw, 520px)", height: "min(72vw, 520px)", marginTop: "calc(-0.5 * min(72vw, 520px))", animation: "spin-slow 40s linear infinite" }}>
-                  <div aria-hidden="true" style={{ width: "100%", height: "100%", opacity: 0.9, background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", maskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                  <div aria-hidden="true" style={{ width: "100%", height: "100%", opacity: 0.9, background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/download__18_-removebg-preview.png)", maskImage: "url(/download__18_-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
                 </div>
               </div>
               
@@ -906,7 +906,7 @@ export default function WeddingInvitation() {
               <div className="relative px-6 py-9 text-center sm:py-12" style={{ background: "linear-gradient(180deg, #8C6420 0%, #6E4D16 100%)", color: "#F8F1DC" }}>
                 <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]" aria-hidden="true">
                   <div style={{ width: "420px", height: "420px", transform: "rotate(258.188deg)" }}>
-                    <div aria-hidden="true" style={{ width: "100%", height: "100%", background: "#F8F1DC", WebkitMaskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", maskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                    <div aria-hidden="true" style={{ width: "100%", height: "100%", background: "#F8F1DC", WebkitMaskImage: "url(/download__18_-removebg-preview.png)", maskImage: "url(/download__18_-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
                   </div>
                 </div>
                 

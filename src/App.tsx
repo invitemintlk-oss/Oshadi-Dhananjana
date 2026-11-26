@@ -5,33 +5,30 @@ import { readGuestName } from "./guest";
 
 const INVITATION = {
   couple: {
-    bride: "කසුනි",
-    groom: "සචිර",
-    brideFull: "කසුනි පෙරේරා",
-    groomFull: "සචිර අඩස්සුරිය",
+    bride: "ඕෂදී",
+    groom: "ධනංජන",
+    brideFull: "ඕෂදී වීරක්කොඩි",
+    groomFull: "ධනංජන විජේවර්ධන",
   },
   date: {
-    displayNumeric: "13 . 01 . 2027",
-    displayLong: "2027 ජනවාරි මස 13 වන දින",
-    countdownTarget: "2027-01-13T10:06:00+05:30",
+    displayNumeric: "17 . 12 . 2026",
+    displayLong: "2026 දෙසැම්බර් මස 17 වන දින",
+    countdownTarget: "2026-12-17T09:18:00+05:30",
   },
   time: {
-    ceremonyStart: "පෙ.ව. 10:06",
-    ceremonyEnd: "ප.ව. 3:30",
-    registration: "පෙ.ව. 11:00",
-    welcome: "පෙ.ව. 10:00",
+    ceremonyStart: "පෙ.ව. 9:18",
+    ceremonyEnd: "ප.ව. 4:00",
+    welcome: "පෙ.ව. 9:00",
   },
   venue: {
-    name: "Waters Edge – Eagle Hall",
-    city: "Battaramulla",
-    mapQuery: "Waters Edge, Battaramulla",
-    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Waters+Edge+Battaramulla",
+    name: "Amaya Grand",
+    city: "Giriulla",
+    mapQuery: "Amaya Grand, 11/9 Malvilawatte, Giriulla",
+    googleMapsLink: "https://maps.google.com?q=11/9%20Malvilawatte,%20Giriulla&ftid=0x3ae31f0019d60f31:0x75c89bb3d91cf85a",
   },
-  rsvpContacts: [
-    "Sachira - +94 77 123 4567",
-    "Kasuni - +94 77 123 4567",
-  ],
 } as const;
+
+const INTRO_VIDEOS = ["/intro.mp4", "/Cartoon_wedding_image_animation_f6f69a15.mp4"];
 
 const backgroundMusic = "/ssstik.io_1790155724397.mp3";
 const googleScriptUrl =
@@ -268,6 +265,7 @@ export default function WeddingInvitation() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasAttemptedAutoplay, setHasAttemptedAutoplay] = useState(false);
   const [isPlayingIntroVideo, setIsPlayingIntroVideo] = useState(false);
+  const [introVideoIndex, setIntroVideoIndex] = useState(0);
 
   const guestName = readGuestName();
 
@@ -392,6 +390,7 @@ export default function WeddingInvitation() {
             {isPlayingIntroVideo ? (
               <div className="fixed inset-0 z-[150] bg-black flex items-center justify-center overflow-hidden">
                 <video
+                  key={INTRO_VIDEOS[introVideoIndex]}
                   ref={introVideoRef}
                   playsInline
                   preload="auto"
@@ -399,14 +398,22 @@ export default function WeddingInvitation() {
                   muted
                   className="w-full h-full object-cover z-50 absolute inset-0"
                   onEnded={() => {
+                    if (introVideoIndex < INTRO_VIDEOS.length - 1) {
+                      setIntroVideoIndex(introVideoIndex + 1);
+                      return;
+                    }
                     setIsOpened(true);
                     if (audioRef.current && !isPlaying) {
                       audioRef.current.play().then(() => setIsPlaying(true)).catch((err) => console.log("Audio play failed:", err));
                     }
                   }}
-                  onError={(e) => { console.error("Video error:", e); setIsOpened(true); }}
+                  onError={(e) => {
+                    console.error("Video error:", e);
+                    if (introVideoIndex < INTRO_VIDEOS.length - 1) setIntroVideoIndex(introVideoIndex + 1);
+                    else setIsOpened(true);
+                  }}
                 >
-                  <source src="/intro2.mp4" type="video/mp4" />
+                  <source src={INTRO_VIDEOS[introVideoIndex]} type="video/mp4" />
                 </video>
               </div>
             ) : (
@@ -478,19 +485,19 @@ export default function WeddingInvitation() {
                         <h1 className="mt-3" style={{ color: "#2E4B40", fontSize: "clamp(2.2rem,9vw,3.4rem)", lineHeight: 1.05 }}>
                           {lang === 'si' ? (
                             <>
-                              <span className="font-nimsara" style={{ fontVariantLigatures: "none" }}>liqks</span>
+                              <span className="font-nimsara" style={{ fontVariantLigatures: "none" }}>´I§</span>
                               <span style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", color: "#7A1F1A", fontSize: "0.6em", margin: "0 0.35em" }}>සහ</span>
-                              <span className="font-nimsara" style={{ fontVariantLigatures: "none" }}>iÑr</span>
+                              <span className="font-nimsara" style={{ fontVariantLigatures: "none" }}>Okxck</span>
                             </>
                           ) : (
                             <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: 500 }}>
-                              Kasuni <span style={{ color: "#7A1F1A" }}>&amp;</span> Sachira
+                              Oshadi <span style={{ color: "#7A1F1A" }}>&amp;</span> Dhananjana
                             </span>
                           )}
                         </h1>
 
                         <p className="mt-1.5" style={{ fontFamily: lang === 'si' ? "'Noto Sans Sinhala', sans-serif" : "'EB Garamond', Georgia, serif", color: "#3A3329", fontSize: "1.05rem" }}>
-                          {lang === 'si' ? '2027 ජනවාරි 13 වන බදාදා' : <>Wednesday, 13<sup>th</sup> January 2027</>}
+                          {lang === 'si' ? '2026 දෙසැම්බර් 17 වන බ්‍රහස්පතින්දා' : <>Thursday, 17<sup>th</sup> December 2026</>}
                         </p>
 
                         <button
@@ -531,7 +538,7 @@ export default function WeddingInvitation() {
                     </div>
 
                     <motion.img
-                      src="/images/perahera.png"
+                      src="/Ornate%20Ceremonial%20Elephant%20Procession.png"
                       alt=""
                       aria-hidden="true"
                       draggable="false"
@@ -598,9 +605,9 @@ export default function WeddingInvitation() {
                       Mr. Dharmasena Perera &
                       Mrs. Hema Costa`}
                     </p>
-                    <p className="mt-auto" aria-label="කසුනි පෙරේරා">
+                    <p className="mt-auto" aria-label="ඕෂදී වීරක්කොඩි">
                       <span aria-hidden="true" className={lang === "si" ? "font-nimsara whitespace-nowrap" : "font-english-title tracking-wide whitespace-nowrap"} style={{ fontVariantLigatures: "none", color: "#8C6420", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
-                        {lang === 'si' ? 'liqks fmf¾rd' : 'Kasuni Perera'}
+                        {lang === 'si' ? '´I§ ùrlafldä' : 'Oshadi Weerakkodi'}
                       </span>
                     </p>
                   </div>
@@ -613,9 +620,9 @@ export default function WeddingInvitation() {
                       Mr. Chandrasena Adassuriya &
                       Mrs. Chestra Adassuriya`}
                     </p>
-                    <p className="mt-auto" aria-label="සචිර අඩස්සුරිය">
+                    <p className="mt-auto" aria-label="ධනංජන විජේවර්ධන">
                       <span aria-hidden="true" className={lang === "si" ? "font-nimsara block text-center" : "font-english-title tracking-wide block text-center"} style={{ fontVariantLigatures: "none", color: "#8C6420", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
-                        {lang === 'si' ? 'iÑr wviaiqßh' : 'Sachira Adassuriya'}
+                        {lang === 'si' ? 'Okxck úf–j¾Ok' : 'Dhananjana Wijewardhana'}
                       </span>
                     </p>
                   </div>
@@ -624,7 +631,7 @@ export default function WeddingInvitation() {
                 <div className="relative mx-auto mt-7 w-[min(80%,360px)]">
                   <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: "190%", height: "128%", zIndex: 0, background: "radial-gradient(60% 58% at 50% 46%, rgba(252, 248, 238, 0.96) 0%, rgba(252, 248, 238, 0.85) 38%, rgba(252, 248, 238, 0.5) 62%, rgba(252, 248, 238, 0) 82%)" }}></div>
                   <div aria-hidden="true" className="pointer-events-none absolute bottom-[8%] left-1/2 -translate-x-1/2" style={{ width: "62%", height: "9%", zIndex: 1, borderRadius: "50%", background: "radial-gradient(50% 50% at 50% 50%, rgba(140, 100, 32, 0.22) 0%, rgba(140, 100, 32, 0) 70%)", filter: "blur(4px)" }}></div>
-                  <img src="/hero-couple.webp" alt="Kasuni & Sachira" loading="eager" draggable="false" className="relative z-[2] w-full select-none" />
+                  <img src="/Sri_Lankan_Wedding_Couple_Portrait-removebg-preview.png" alt="Oshadi & Dhananjana" loading="eager" draggable="false" className="relative z-[2] w-full select-none" />
                 </div>
                 
                 <p className="mx-auto mt-6 max-w-[36ch] text-[1.02rem] leading-[1.9] text-[#5A4A33]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
@@ -633,24 +640,24 @@ export default function WeddingInvitation() {
                 
                 <div className="mt-4">
                   <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 600, color: "#8C6420", fontSize: "clamp(1.3rem,3.4vw,1.8rem)", letterSpacing: "0.18em" }}>
-                    2027
+                    2026
                   </div>
                   <div className="mx-auto mt-1.5 flex max-w-md items-center justify-center gap-4 sm:gap-6">
                     <span className="flex-1 py-1.5 text-center text-[#5A4A33] font-bold" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "clamp(1.05rem,2.8vw,1.3rem)", borderTop: "1.5px solid rgba(140, 100, 32, 0.85)", borderBottom: "1.5px solid rgba(140, 100, 32, 0.85)" }}>
-                      {lang === 'si' ? 'ජනවාරි' : 'January'}
+                      {lang === 'si' ? 'දෙසැම්බර්' : 'December'}
                     </span>
                     <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, color: "#8C6420", fontSize: "clamp(3rem,10vw,4.4rem)", lineHeight: 0.95 }}>
-                      13
+                      17
                     </span>
                     <span className="flex-1 py-1.5 text-center text-[#5A4A33] font-bold" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "clamp(1.05rem,2.8vw,1.3rem)", borderTop: "1.5px solid rgba(140, 100, 32, 0.85)", borderBottom: "1.5px solid rgba(140, 100, 32, 0.85)" }}>
-                      {lang === 'si' ? 'බදාදා' : 'Wednesday'}
+                      {lang === 'si' ? 'බ්‍රහස්පතින්දා' : 'Thursday'}
                     </span>
                   </div>
                   <div className="mt-2.5 text-[1rem] text-[#5A4A33]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                    {lang === 'si' ? 'පෙ.ව. 10:00 සිට ප.ව. 3:30 දක්වා' : 'From 10:00 AM to 3:30 PM'}
+                    {lang === 'si' ? 'පෙ.ව. 9:00 සිට ප.ව. 4:00 දක්වා' : 'From 9:00 AM to 4:00 PM'}
                   </div>
                   <p className="mt-1 text-[0.92rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>
-                    {lang === 'si' ? `(පෝරුවේ චාරිත්‍ර ${INVITATION.time.ceremonyStart} ට)` : `(Poruwa Ceremony at 10.06am)`}
+                    {lang === 'si' ? `(පෝරුවේ චාරිත්‍ර ${INVITATION.time.ceremonyStart} ට)` : `(Poruwa Ceremony at 9.18am)`}
                   </p>
                 </div>
                 
@@ -695,7 +702,7 @@ export default function WeddingInvitation() {
                 </div>
                 
                 <p className="mt-8 text-[0.95rem] font-bold" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>
-                  {lang === 'si' ? '2027 ජනවාරි 13 බදාදා' : 'Wednesday, January 13, 2027'}
+                  {lang === 'si' ? '2026 දෙසැම්බර් 17 බ්‍රහස්පතින්දා' : 'Thursday, December 17, 2026'}
                 </p>
               </div>
             </section>
@@ -730,7 +737,7 @@ export default function WeddingInvitation() {
                   </div>
                   <span className="my-1.5 h-px w-10" style={{ background: "#D8B45F" }} aria-hidden="true"></span>
                   <p className="text-[0.95rem] leading-[1.8]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>
-                    {lang === 'si' ? 'පෝරුවේ චාරිත්‍රය:' : 'Poruwa Ceremony:'} {lang === 'si' ? INVITATION.time.ceremonyStart : '10.06am'} {lang === 'si' ? 'ට' : ''}<br/>{lang === 'si' ? 'විවාහ ලියාපදිංචිය:' : 'Registration:'} {lang === 'si' ? INVITATION.time.registration : '11.00am'} {lang === 'si' ? 'ට' : ''}
+                    {lang === 'si' ? 'පෝරුවේ චාරිත්‍රය:' : 'Poruwa Ceremony:'} {lang === 'si' ? INVITATION.time.ceremonyStart : '9.18am'} {lang === 'si' ? 'ට' : ''}
                   </p>
                 </div>
               </div>
@@ -738,7 +745,7 @@ export default function WeddingInvitation() {
               <div className="mx-auto mt-12 max-w-md space-y-4 relative z-10">
                 <div className="relative">
                   <div className="rounded-2xl overflow-hidden" style={{ background: "#FCF8EE", border: "1px solid rgba(185, 138, 47, 0.4)", boxShadow: "0 18px 38px -28px rgba(140, 100, 32, 0.35)" }}>
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Kasuni+and+Sachira&dates=20270113T043000Z/20270113T100000Z&details=Join+us+to+celebrate+the+wedding+of+Kasuni+and+Sachira!&location=Waters+Edge+-+Eagle+Hall,+Battaramulla,+Sri+Lanka" target="_blank" rel="noopener noreferrer" className="w-full flex items-center text-left transition-colors hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 gap-4 px-4 sm:px-5 py-4">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Oshadi+and+Dhananjana&dates=20261217T033000Z/20261217T103000Z&details=Join+us+to+celebrate+the+wedding+of+Oshadi+and+Dhananjana!&location=Amaya+Grand,+11/9+Malvilawatte,+Giriulla,+Sri+Lanka" target="_blank" rel="noopener noreferrer" className="w-full flex items-center text-left transition-colors hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 gap-4 px-4 sm:px-5 py-4">
                       <span className="flex-shrink-0 rounded-full flex items-center justify-center transition-colors w-10 h-10" style={{ background: "linear-gradient(135deg, #B98A2F, #8C6420)" }}>
                         <Calendar className="w-5 h-5 text-[#FDF8EC]" />
                       </span>
@@ -790,14 +797,14 @@ export default function WeddingInvitation() {
                     <div className="flex flex-col items-center gap-3 px-8 py-9 text-center" style={{ background: "#FCF8EE", border: "1px solid rgba(185, 138, 47, 0.35)", borderRadius: "26px 26px 18px 18px", boxShadow: "0 16px 36px -26px rgba(120,86,30,0.45)" }}>
                       <div className="flex flex-col gap-1">
                         <span className="text-[0.62rem] uppercase tracking-[0.3em]" style={{ fontFamily: "'Montserrat', sans-serif", color: "#B98A2F" }}>Venue</span>
-                        <h3 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "1.2rem", lineHeight: 1.35 }}>Waters Edge – Eagle Hall</h3>
-                        <p className="text-[0.95rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>Battaramulla, Sri Lanka.</p>
+                        <h3 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "1.2rem", lineHeight: 1.35 }}>{INVITATION.venue.name}</h3>
+                        <p className="text-[0.95rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>11/9 Malvilawatte, Giriulla, Sri Lanka.</p>
                       </div>
                     </div>
                   </div>
                   <div className="flex flex-col gap-4">
                     <div className="relative min-h-[300px] flex-1 overflow-hidden" style={{ borderRadius: "18px", border: "1px solid rgba(185, 138, 47, 0.4)", boxShadow: "0 28px 56px -34px rgba(120,86,30,0.5)" }}>
-                      <iframe title="Map of Waters Edge" src={`https://maps.google.com/maps?q=${encodeURIComponent("Waters Edge, Battaramulla")}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" style={{ filter: "grayscale(0.2) saturate(0.9)" }}></iframe>
+                      <iframe title="Map of Amaya Grand" src={`https://maps.google.com/maps?q=${encodeURIComponent(INVITATION.venue.mapQuery)}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" style={{ filter: "grayscale(0.2) saturate(0.9)" }}></iframe>
                     </div>
                     <a href={INVITATION.venue.googleMapsLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 self-center rounded-full px-7 py-3 text-[0.95rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, background: "linear-gradient(135deg, #B98A2F, #8C6420)", color: "#FDF8EC", boxShadow: "0 14px 26px -14px rgba(120,86,30,0.7)" }}>
                       <MapPin className="h-4 w-4" /> {lang === 'si' ? 'සිතියමෙන් බලන්න' : 'View on Map'}
@@ -818,7 +825,7 @@ export default function WeddingInvitation() {
                   {lang === 'si' ? 'ඔබගේ පැමිණීම අපට මහත් සතුටකි. කරුණාකර කලින් දන්වන්න.' : 'Your presence is our greatest joy. Please let us know in advance.'}
                 </p>
                 <p className="mb-9 text-[0.95rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#8C6420" }}>
-                  {lang === 'si' ? 'ඔබගේ පැමිණීම 2027 ජනවාරි 10 දිනට පෙර කරුණාකර දන්වන්න' : 'Please RSVP before January 10, 2027'}
+                  {lang === 'si' ? 'ඔබගේ පැමිණීම 2026 දෙසැම්බර් 10 දිනට පෙර කරුණාකර දන්වන්න' : 'Please RSVP before December 10, 2026'}
                 </p>
                 
                 <form onSubmit={handleRsvpSubmit} className="rounded-[120px_120px_22px_22px] px-6 pb-10 pt-16 text-left sm:px-12 sm:pt-20" style={{ background: "#FCF8EE", border: "1px solid rgba(185, 138, 47, 0.4)", boxShadow: "0 30px 60px -40px rgba(120,86,30,0.45)" }}>

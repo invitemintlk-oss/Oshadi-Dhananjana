@@ -1,6 +1,6 @@
 export const COUPLE_EN = {
-  bride: "Kasuni",
-  groom: "Sachira",
+  bride: "Oshadi",
+  groom: "Dhananjana",
 } as const;
 
 export const PREFIXES = ["Mr.", "Mrs.", "Miss", "Mr. & Mrs.", "Family", "Dear"] as const;

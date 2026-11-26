@@ -7,8 +7,8 @@ const INVITATION = {
   couple: {
     bride: "ඕෂදී",
     groom: "ධනංජන",
-    brideFull: "ඕෂදී වීරක්කොඩි",
-    groomFull: "ධනංජන විජේවර්ධන",
+    brideFull: "ඕෂදී",
+    groomFull: "ධනංජන",
   },
   date: {
     displayNumeric: "17 . 12 . 2026",
@@ -598,31 +598,31 @@ export default function WeddingInvitation() {
                 <div className="mt-7 grid grid-cols-2 gap-5 sm:gap-10">
                   <div className="flex flex-col items-center gap-3">
                     <p className="text-[0.95rem] leading-[1.8] sm:text-base text-[#5A4A33] whitespace-pre-line text-center" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                      {lang === 'si' ? `ධර්මසේන පෙරේරා මහතා සහ
-                      හේමා කොස්තා මහත්මිය
+                      {lang === 'si' ? `D.D. විජේවර්ධන මහතා සහ
+                      R.R.P.D. වීරක්කොඩි මහත්මිය
                       යන දෙපළගේ
                       ආදරණීය දියණිය` : `Loving daughter of
-                      Mr. Dharmasena Perera &
-                      Mrs. Hema Costa`}
+                      Mr. D.D. Wijewardhana &
+                      Mrs. R.R.P.D. Weerakkodi`}
                     </p>
-                    <p className="mt-auto" aria-label="ඕෂදී වීරක්කොඩි">
+                    <p className="mt-auto" aria-label="ඕෂදී">
                       <span aria-hidden="true" className={lang === "si" ? "font-nimsara whitespace-nowrap" : "font-english-title tracking-wide whitespace-nowrap"} style={{ fontVariantLigatures: "none", color: "#8C6420", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
-                        {lang === 'si' ? '´I§ ùrlafldä' : 'Oshadi Weerakkodi'}
+                        {lang === 'si' ? '´I§' : 'Oshadi'}
                       </span>
                     </p>
                   </div>
                   <div className="flex flex-col items-center gap-3">
                     <p className="text-[0.95rem] leading-[1.8] sm:text-base text-[#5A4A33] whitespace-pre-line text-center" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                      {lang === 'si' ? `චන්ද්‍රසේන අඩස්සුරිය මහතා සහ
-                      චෙස්ට්‍රා අඩස්සුරිය මහත්මිය
+                      {lang === 'si' ? `K.W. අජිත් කුමාර මහතා සහ
+                      U.A. නීටා රෝහිණී මහත්මිය
                       යන දෙපළගේ
                       ආදරණීය පුත්‍රයා` : `Loving son of
-                      Mr. Chandrasena Adassuriya &
-                      Mrs. Chestra Adassuriya`}
+                      Mr. K.W. Ajith Kumara &
+                      Mrs. U.A. Neeta Rohini`}
                     </p>
-                    <p className="mt-auto" aria-label="ධනංජන විජේවර්ධන">
+                    <p className="mt-auto" aria-label="ධනංජන">
                       <span aria-hidden="true" className={lang === "si" ? "font-nimsara block text-center" : "font-english-title tracking-wide block text-center"} style={{ fontVariantLigatures: "none", color: "#8C6420", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
-                        {lang === 'si' ? 'Okxck úf–j¾Ok' : 'Dhananjana Wijewardhana'}
+                        {lang === 'si' ? 'Okxck' : 'Dhananjana'}
                       </span>
                     </p>
                   </div>

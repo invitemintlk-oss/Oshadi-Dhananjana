@@ -1,8 +1,8 @@
 /**
- * Kasuni & Sachira – Wedding RSVP Web App
+ * Oshadi & Dhananjana – Wedding RSVP Web App
  *
  * Spreadsheet:
- * https://docs.google.com/spreadsheets/d/1IxfWTUftgHDtbd_4WhIZazGc7wuhpcc1M-T7XA6vU5A/edit
+ * https://docs.google.com/spreadsheets/d/1s8ds_Wc7cY_6V7tFSEuHIej9xLpUuromBKYw_vCAMeM/edit
  *
  * Sheet (created automatically if missing):
  *   - RSVP : Timestamp | Name | Attendance
@@ -11,7 +11,7 @@
  *   action = "rsvp", name = "<guest name>", guests = "1" (attending) | "0" (not attending)
  */
 
-const SPREADSHEET_ID = "1IxfWTUftgHDtbd_4WhIZazGc7wuhpcc1M-T7XA6vU5A";
+const SPREADSHEET_ID = "1s8ds_Wc7cY_6V7tFSEuHIej9xLpUuromBKYw_vCAMeM";
 const RSVP_SHEET_NAME = "RSVP";
 const TIMEZONE = "Asia/Colombo";
 
@@ -24,7 +24,7 @@ function doPost(e) {
 function doGet(e) {
   // Opening the web app URL in a browser with no params shows a health check.
   if (!e || !e.parameter || !e.parameter.action) {
-    return jsonResponse_({ ok: true, message: "Kasuni & Sachira RSVP service is running" });
+    return jsonResponse_({ ok: true, message: "Oshadi & Dhananjana RSVP service is running" });
   }
   return handleRequest_(e);
 }

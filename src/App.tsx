@@ -31,7 +31,7 @@ const INVITATION = {
 
 const backgroundMusic = "/a-thousand-years%20(mp3cut.net).mp3";
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbxDGwNwOKyfwZ73x6NsgzhNgOG5mEX4z9dKM1Kqt7V53z_Rw7RGocufZkhG8a-VRW-r/exec";
+  "https://script.google.com/macros/s/AKfycbweze5iq8ei4JyINv_1g3KTfE-OdcP9KbSh3-NNLfblAZ5OnbBBLbec2pSoyfLMTfbxgA/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;

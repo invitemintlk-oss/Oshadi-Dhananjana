@@ -29,7 +29,7 @@ const INVITATION = {
 } as const;
 
 
-const backgroundMusic = "/a-thousand-years.mp3";
+const backgroundMusic = "/a-thousand-years%20(mp3cut.net).mp3";
 const googleScriptUrl =
   "https://script.google.com/macros/s/AKfycbxDGwNwOKyfwZ73x6NsgzhNgOG5mEX4z9dKM1Kqt7V53z_Rw7RGocufZkhG8a-VRW-r/exec";
 
